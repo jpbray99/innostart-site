@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="InnoStart Ventures">
+  <!-- Horizon mark: a ring, the lower half solid (ground / what is built), a sun rising on the line (the start). -->
+  <defs><clipPath id="lower"><rect x="0" y="24" width="48" height="24"/></clipPath></defs>
+  <circle cx="24" cy="24" r="21" fill="none" stroke="#14161A" stroke-width="3"/>
+  <circle cx="24" cy="24" r="21" fill="#14161A" clip-path="url(#lower)"/>
+  <path d="M15 24 A9 9 0 0 1 33 24 Z" fill="#E8542F"/>
+</svg>

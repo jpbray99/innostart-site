@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InnoStart Ventures · We build and back operating companies</title>
+<meta name="description" content="InnoStart Ventures builds, backs and operates companies across aviation, artificial intelligence, consulting, B2B SaaS, fintech, health and eCommerce. A Montréal holding company, Edno Investments Inc.">
+<meta property="og:title" content="InnoStart Ventures">
+<meta property="og:description" content="We build, back and operate companies across aviation, AI, consulting, B2B SaaS, fintech, health and eCommerce.">
+<meta property="og:url" content="https://innostart.vc/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://innostart.vc/">
+<link rel="icon" href="brand/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ---------------------------------------------------------------------------
+   SYSTEM
+   Backgrounds: paper #F4F1EA (default), ink #14161A (one band: approach + footer)
+   Accent: sunrise #E8542F, used only for the mark, numerals and hover. Nothing else.
+   Type: Instrument Serif display (88 / 56 / 34), Geist text (19 / 16), Geist Mono labels (12, tracked caps)
+   Layout: 12-col max 1240px, sections separated by a 1px rule, section header = mono index + serif title
+--------------------------------------------------------------------------- */
+:root{
+  --paper:#F4F1EA;--paper-2:#FBF9F4;--ink:#14161A;--ink-2:#2A2C31;--muted:#6B6A66;--line:#D9D3C7;--sun:#E8542F;
+  --serif:"Instrument Serif",Georgia,serif;--sans:Geist,"Helvetica Neue",sans-serif;--mono:"Geist Mono",ui-monospace,monospace;
+  --wrap:min(1240px,90vw);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{width:var(--wrap);margin:0 auto}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;text-wrap:balance}
+p{text-wrap:pretty}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:color-mix(in oklab,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.scrolled{border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:34px;height:34px}
+.word{font-weight:600;font-size:19px;letter-spacing:-.02em;line-height:1}
+.word small{display:block;font-family:var(--mono);font-weight:400;font-size:9px;letter-spacing:.34em;margin-top:4px;color:var(--muted)}
+.nav nav{display:flex;gap:32px;align-items:center}
+.nav nav a{text-decoration:none;font-size:15px;color:var(--ink-2)}
+.nav nav a:hover{color:var(--sun)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper)!important;padding:12px 20px;text-decoration:none;font-size:15px;font-weight:500;transition:background .2s}
+.btn:hover{background:var(--sun)}
+.btn.ghost{background:transparent;color:var(--ink)!important;border:1px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)!important}
+
+/* hero */
+.hero{padding:96px 0 72px;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end}
+.hero .copy{grid-column:1/9}
+.hero h1{font-size:clamp(52px,7.4vw,104px);line-height:.98}
+.hero h1 em{font-style:italic;color:var(--sun)}
+.hero .sub{margin-top:28px;font-size:20px;line-height:1.5;color:var(--ink-2);max-width:40ch}
+.hero .cta{margin-top:40px;display:flex;gap:14px;flex-wrap:wrap}
+.hero .mark{grid-column:9/13;justify-self:end;width:min(100%,340px);aspect-ratio:1}
+.hero .mark svg{width:100%;height:100%}
+.sun{transform-origin:24px 24px;animation:rise 1.6s cubic-bezier(.2,.7,.2,1) both .2s}
+@keyframes rise{from{transform:translateY(9px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.sun{animation:none}}
+
+/* sector ticker */
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap}
+.ticker .track{display:inline-flex;gap:56px;padding:22px 0;animation:slide 40s linear infinite}
+.ticker span{font-family:var(--serif);font-size:30px;display:inline-flex;align-items:center;gap:56px}
+.ticker span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun)}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker .track{animation:none}}
+
+/* section header */
+section.block{padding:112px 0}
+.shead{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-bottom:64px}
+.shead .label{grid-column:1/4;padding-top:14px}
+.shead h2{grid-column:4/11;font-size:clamp(38px,4.6vw,60px);line-height:1.04}
+.shead p{grid-column:4/11;margin-top:20px;font-size:19px;color:var(--ink-2);max-width:56ch}
+
+/* sectors */
+.sectors{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.sector{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:32px 30px 36px;background:var(--paper);transition:background .25s;display:flex;flex-direction:column;min-height:300px}
+.sector:hover{background:var(--paper-2)}
+.sector .n{font-family:var(--mono);font-size:12px;color:var(--sun);letter-spacing:.1em}
+.sector h3{font-size:34px;line-height:1.05;margin:18px 0 12px}
+.sector p{color:var(--ink-2);font-size:16px}
+.sector .cos{margin-top:auto;padding-top:24px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;border:1px solid var(--line);padding:5px 9px;text-decoration:none;color:var(--ink-2);background:var(--paper-2)}
+a.chip:hover{border-color:var(--sun);color:var(--sun)}
+.chip.soon{color:var(--muted);border-style:dashed}
+
+/* approach (ink band) */
+.ink{background:var(--ink);color:var(--paper)}
+.ink .label{color:#9A988F}
+.ink .shead p{color:#C9C5BB}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid #33363C}
+.step{padding:40px 36px 8px 0}
+.step + .step{padding-left:36px;border-left:1px solid #33363C}
+.step .n{font-family:var(--serif);font-size:72px;line-height:1;color:var(--sun)}
+.step h3{font-size:34px;margin:18px 0 12px}
+.step p{color:#C9C5BB}
+
+/* portfolio list */
+.plist{border-top:1px solid var(--ink)}
+.prow{display:grid;grid-template-columns:3fr 3fr 4fr 1fr;gap:24px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .25s,background .25s}
+a.prow:hover{padding-left:14px;background:var(--paper-2)}
+a.prow:hover .go{color:var(--sun);transform:translateX(4px)}
+.prow .name{font-family:var(--serif);font-size:30px;line-height:1.1}
+.prow .sec{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.prow .what{color:var(--ink-2)}
+.prow .go{justify-self:end;font-family:var(--mono);font-size:13px;color:var(--muted);transition:transform .25s,color .25s}
+
+/* contact */
+.contact{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end;padding:120px 0}
+.contact h2{grid-column:1/9;font-size:clamp(44px,6vw,84px);line-height:1}
+.contact .side{grid-column:9/13}
+.contact .side p{color:var(--ink-2);margin-bottom:24px;font-size:17px}
+.contact .mail{font-family:var(--serif);font-size:32px;text-decoration:none;border-bottom:1px solid var(--ink)}
+.contact .mail:hover{color:var(--sun);border-color:var(--sun)}
+
+/* footer */
+footer{padding:56px 0 40px}
+.foot{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.foot .brand{grid-column:1/5}
+.foot .brand .word small{color:#9A988F}
+.foot .legal{grid-column:5/13;color:#A8A59C;font-size:14px;line-height:1.7}
+.foot .legal strong{color:var(--paper);font-weight:500}
+.foot .bottom{grid-column:1/13;margin-top:48px;padding-top:24px;border-top:1px solid #33363C;display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:#8A877F;letter-spacing:.06em}
+
+/* responsive */
+@media (max-width:980px){
+  .sectors{grid-template-columns:repeat(2,1fr)}
+  .hero .copy{grid-column:1/13}
+  .hero .mark{display:none}
+  .shead .label,.shead h2,.shead p{grid-column:1/13}
+  .shead .label{padding-top:0}
+  .steps{grid-template-columns:1fr}
+  .step,.step + .step{padding:36px 0;border-left:0;border-bottom:1px solid #33363C}
+  .contact h2,.contact .side,.foot .brand,.foot .legal{grid-column:1/13}
+  .prow{grid-template-columns:1fr 1fr;row-gap:6px}
+  .prow .what{grid-column:1/3}.prow .go{display:none}
+}
+@media (max-width:640px){
+  .nav nav a:not(.btn){display:none}
+  .sectors{grid-template-columns:1fr}
+  .sector{min-height:0}
+  .hero{padding:64px 0 48px}
+  section.block{padding:80px 0}
+  .foot .bottom{flex-direction:column;gap:8px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="lower"><rect x="0" y="24" width="48" height="24"/></clipPath>
+    <symbol id="mark" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="3"/>
+      <circle cx="24" cy="24" r="21" fill="currentColor" clip-path="url(#lower)"/>
+      <path d="M15 24A9 9 0 0 1 33 24Z" fill="#E8542F"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="InnoStart Ventures, home">
+      <svg><use href="#mark"/></svg>
+      <span class="word">InnoStart<small>VENTURES</small></span>
+    </a>
+    <nav>
+      <a href="#sectors">Sectors</a>
+      <a href="#approach">Approach</a>
+      <a href="#portfolio">Portfolio</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="copy">
+      <p class="label">Holding company · Montréal</p>
+      <h1 style="margin-top:22px">We build, back and run companies that <em>start</em> from software.</h1>
+      <p class="sub">InnoStart Ventures is a builder-owner. We start companies, operate them with lean AI-native teams, and hold them for the long run, from private aviation to employee benefits.</p>
+      <div class="cta">
+        <a class="btn" href="#portfolio">See the portfolio <span aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="#contact">Work with us</a>
+      </div>
+    </div>
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 48 48">
+        <defs><clipPath id="heroLower"><rect x="0" y="24" width="48" height="24"/></clipPath><clipPath id="heroUpper"><rect x="0" y="0" width="48" height="24"/></clipPath></defs>
+        <circle cx="24" cy="24" r="21" fill="none" stroke="#14161A" stroke-width="1.2"/>
+        <g clip-path="url(#heroUpper)"><path class="sun" d="M15 24A9 9 0 0 1 33 24Z" fill="#E8542F"/></g>
+        <circle cx="24" cy="24" r="21" fill="#14161A" clip-path="url(#heroLower)"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="ticker" aria-label="Sectors">
+    <div class="track">
+      <span>Aviation</span><span>Artificial intelligence</span><span>Consulting</span><span>B2B SaaS</span><span>Fintech</span><span>Health</span><span>eCommerce</span><span>Custom software</span>
+      <span aria-hidden="true">Aviation</span><span aria-hidden="true">Artificial intelligence</span><span aria-hidden="true">Consulting</span><span aria-hidden="true">B2B SaaS</span><span aria-hidden="true">Fintech</span><span aria-hidden="true">Health</span><span aria-hidden="true">eCommerce</span><span aria-hidden="true">Custom software</span>
+    </div>
+  </div>
+
+  <section class="block wrap" id="sectors">
+    <div class="shead">
+      <span class="label">01 · Sectors</span>
+      <h2>Different industries. One way of building.</h2>
+      <p>We go where a small, software-first team can outrun incumbents: regulated work, service businesses still run on spreadsheets, and markets where trust is the product.</p>
+    </div>
+    <div class="sectors">
+      <article class="sector">
+        <span class="n">01</span><h3>Aviation</h3>
+        <p>Private jet charter run by an AI-assisted desk: verified operators, fast quotes, one point of contact from Montréal and Toronto.</p>
+        <div class="cos"><span class="chip soon">Charter desk · launching</span></div>
+      </article>
+      <article class="sector">
+        <span class="n">02</span><h3>Artificial intelligence</h3>
+        <p>Computer vision and video analytics for physical spaces, AI security monitoring, and French-first AI customer support.</p>
+        <div class="cos"><a class="chip" href="https://leapvision.ai" target="_blank" rel="noopener">LeapVision</a><span class="chip">FrameFlow</span><span class="chip">WatchWell</span><span class="chip">TandemAI</span></div>
+      </article>
+      <article class="sector">
+        <span class="n">03</span><h3>Consulting</h3>
+        <p>Practical AI for owner-run businesses, plus bespoke web and software builds for companies and public bodies.</p>
+        <div class="cos"><span class="chip">Tailored AI</span><span class="chip">Custom builds</span></div>
+      </article>
+      <article class="sector">
+        <span class="n">04</span><h3>B2B SaaS</h3>
+        <p>Vertical software that does one job very well: HR for Canadian employers, privacy compliance for Quebec's Law 25, booking for salons and studios.</p>
+        <div class="cos"><a class="chip" href="https://kollabhr.com" target="_blank" rel="noopener">KollabHR</a><a class="chip" href="https://helionai.ca" target="_blank" rel="noopener">HelionAI</a><span class="chip">Chairbell</span></div>
+      </article>
+      <article class="sector">
+        <span class="n">05</span><h3>Fintech</h3>
+        <p>Health and lifestyle spending accounts for employers, and AI-native bookkeeping built for Quebec businesses first.</p>
+        <div class="cos"><a class="chip" href="https://goklaim.com" target="_blank" rel="noopener">GoKlaim</a><span class="chip soon">Ledger · incubating</span></div>
+      </article>
+      <article class="sector">
+        <span class="n">06</span><h3>Health &amp; eCommerce</h3>
+        <p>Lab testing ordered online, and consumer apps sold direct, without a middleman.</p>
+        <div class="cos"><a class="chip" href="https://biomi.ca" target="_blank" rel="noopener">Biomi</a><a class="chip" href="https://getbothways.com" target="_blank" rel="noopener">Bothways</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="ink" id="approach">
+    <div class="wrap block" style="padding:112px 0">
+      <div class="shead">
+        <span class="label">02 · Approach</span>
+        <h2>Owners, not allocators.</h2>
+        <p>We do not manage outside money or chase exits. Every company is built on shared rails, run by a small team, and held because it earns its place.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="n">i.</span><h3>Build</h3><p>We start companies in-house: name, product, first customers. A new venture is live in weeks, not quarters, because the plumbing already exists.</p></div>
+        <div class="step"><span class="n">ii.</span><h3>Back</h3><p>We put capital and operating help behind founders in the sectors we know, and partner on acquisitions of service businesses ready for software.</p></div>
+        <div class="step"><span class="n">iii.</span><h3>Run</h3><p>Shared finance, legal, sales and infrastructure across the group, with AI doing the work that used to need a department. Bilingual by default.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="portfolio">
+    <div class="shead">
+      <span class="label">03 · Portfolio</span>
+      <h2>Companies we operate.</h2>
+    </div>
+    <div class="plist">
+      <a class="prow" href="https://leapvision.ai" target="_blank" rel="noopener"><span class="name">LeapVision</span><span class="sec">AI · Computer vision</span><span class="what">Video analytics for retail and physical spaces.</span><span class="go">leapvision.ai →</span></a>
+      <a class="prow" href="https://kollabhr.com" target="_blank" rel="noopener"><span class="name">KollabHR</span><span class="sec">B2B SaaS · HR</span><span class="what">The HR platform for Canadian employers.</span><span class="go">kollabhr.com →</span></a>
+      <a class="prow" href="https://goklaim.com" target="_blank" rel="noopener"><span class="name">GoKlaim</span><span class="sec">Fintech · Benefits</span><span class="what">Health and lifestyle spending accounts for employers.</span><span class="go">goklaim.com →</span></a>
+      <a class="prow" href="https://helionai.ca" target="_blank" rel="noopener"><span class="name">HelionAI</span><span class="sec">B2B SaaS · Privacy</span><span class="what">Law 25 compliance you can prove.</span><span class="go">helionai.ca →</span></a>
+      <a class="prow" href="https://biomi.ca" target="_blank" rel="noopener"><span class="name">Biomi</span><span class="sec">Health · eCommerce</span><span class="what">Lab tests ordered online.</span><span class="go">biomi.ca →</span></a>
+      <a class="prow" href="https://getbothways.com" target="_blank" rel="noopener"><span class="name">Bothways</span><span class="sec">Consumer · AI</span><span class="what">One AI coach for both partners in a couple.</span><span class="go">getbothways.com →</span></a>
+      <div class="prow"><span class="name">TandemAI</span><span class="sec">AI · Support</span><span class="what">French-first AI support desk.</span><span class="go"></span></div>
+      <div class="prow"><span class="name">Chairbell</span><span class="sec">B2B SaaS · Booking</span><span class="what">Zero-commission booking for salons, barbers and studios.</span><span class="go"></span></div>
+    </div>
+  </section>
+
+  <section class="wrap contact" id="contact">
+    <h2>Building something in one of these spaces?</h2>
+    <div class="side">
+      <p>Founders, operators, partners and businesses looking for a buyer: we read everything.</p>
+      <a class="mail" href="mailto:jp@innostart.vc">jp@innostart.vc</a>
+    </div>
+  </section>
+</main>
+
+<footer class="ink">
+  <div class="wrap foot">
+    <a class="brand" href="#top" aria-label="Back to top" style="color:var(--paper)">
+      <svg style="color:var(--paper)"><use href="#mark"/></svg>
+      <span class="word">InnoStart<small>VENTURES</small></span>
+    </a>
+    <p class="legal">InnoStart Ventures is a business name of <strong>Edno Investments Inc.</strong>, a holding company based in Montréal, Québec. Portfolio companies are separate legal entities. Nothing on this site is an offer of securities or investment advice.</p>
+    <div class="bottom"><span>© <span id="y">2026</span> Edno Investments Inc.</span><span>innostart.vc</span></div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  const h = document.querySelector('header');
+  addEventListener('scroll', () => h.classList.toggle('scrolled', scrollY > 8), {passive:true});
+</script>
+</body>
+</html>
